@@ -1,0 +1,4 @@
+docker_image: nginx
+container_name: mynginx
+host_port: 80
+container_port: 80

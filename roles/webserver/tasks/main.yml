@@ -1,0 +1,29 @@
+- name: Update apt packages
+  apt:
+    update_cache: yes
+
+- name: Install Docker
+  apt:
+    name: docker.io
+    state: present
+
+- name: Start Docker service
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Copy custom index.html
+  template:
+    src: index.html.j2
+    dest: /home/ubuntu/index.html
+
+- name: Run Nginx container
+  docker_container:
+    name: "{{ container_name }}"
+    image: "{{ docker_image }}"
+    state: started
+    ports:
+      - "{{ host_port }}:{{ container_port }}"
+    volumes:
+      - /home/ubuntu/index.html:/usr/share/nginx/html/index.html
